@@ -4,13 +4,10 @@
 
 extends Node
 
-
 enum Level { DEBUG, INFO, WARN, ERROR }
-
 
 const _RELEASE_MIN_LEVEL := Level.WARN
 const _DEV_MIN_LEVEL := Level.DEBUG
-
 
 var _min_level: int = _DEV_MIN_LEVEL
 var _file_logging: bool = false

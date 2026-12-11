@@ -9,9 +9,7 @@
 class_name Directions
 extends RefCounted
 
-
 enum { UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3 }
-
 
 const CHARS: Array = ["U", "R", "D", "L"]
 const COMPASS_CHAR: String = "X"

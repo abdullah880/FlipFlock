@@ -9,7 +9,6 @@
 
 extends SceneTree
 
-
 const GUT_CLI := "res://addons/gut/cli/gut_cli.gd"
 
 

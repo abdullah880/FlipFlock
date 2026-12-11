@@ -1,10 +1,10 @@
+# gdlint: disable=max-public-methods
 # test_foundation.gd — Phase 0 foundation tests (TASK-009 / TEST_PLAN §6).
 # Covers: project settings contract, autoloads initialize, constants presence,
 # direction data mapping (DATA_DICTIONARY §5), log wrapper behavior, feature
 # flags all-off (T45 smoke / SYS-010), and the directory contract per TDD §10.
 
 extends GutTest
-
 
 # --- Project configuration -----------------------------------------------------
 
@@ -14,8 +14,14 @@ func test_project_boots_and_application_name() -> void:
 
 
 func test_viewport_matches_documented_design_resolution() -> void:
-	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_width"), GameConstants.DESIGN_WIDTH)
-	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_height"), GameConstants.DESIGN_HEIGHT)
+	assert_eq(
+		ProjectSettings.get_setting("display/window/size/viewport_width"),
+		GameConstants.DESIGN_WIDTH
+	)
+	assert_eq(
+		ProjectSettings.get_setting("display/window/size/viewport_height"),
+		GameConstants.DESIGN_HEIGHT
+	)
 
 
 func test_portrait_orientation_is_locked() -> void:
@@ -31,7 +37,9 @@ func test_stretch_mode_and_aspect() -> void:
 func test_main_scene_resolves() -> void:
 	var main_scene: String = ProjectSettings.get_setting("application/run/main_scene")
 	assert_ne(main_scene, "")
-	assert_true(ResourceLoader.exists(main_scene), "main scene resource must resolve: %s" % main_scene)
+	assert_true(
+		ResourceLoader.exists(main_scene), "main scene resource must resolve: %s" % main_scene
+	)
 
 
 # --- Autoloads -----------------------------------------------------------------
@@ -159,14 +167,14 @@ func test_tdd_10_directory_structure_exists() -> void:
 		"res://src/ui/screens",
 		"res://src/ui/widgets",
 		"res://src/services",
-		"res://assets/sprites",
-		"res://assets/ui",
-		"res://assets/fx",
-		"res://assets/audio/music",
-		"res://assets/audio/sfx",
-		"res://assets/fonts",
-		"res://data/levels",
-		"res://tests",
+		"res://src/assets/sprites",
+		"res://src/assets/ui",
+		"res://src/assets/fx",
+		"res://src/assets/audio/music",
+		"res://src/assets/audio/sfx",
+		"res://src/assets/fonts",
+		"res://src/data/levels",
+		"res://src/tests",
 	]
 	for dir_path in required_dirs:
 		assert_true(DirAccess.dir_exists_absolute(dir_path), "missing required dir: %s" % dir_path)
@@ -182,7 +190,10 @@ func test_no_post_mvp_service_modules_in_mvp_import_graph() -> void:
 		"res://src/services/analytics.gd",
 	]
 	for module_path in post_mvp_modules:
-		assert_false(ResourceLoader.exists(module_path), "Post-MVP module must not exist in MVP: %s" % module_path)
+		assert_false(
+			ResourceLoader.exists(module_path),
+			"Post-MVP module must not exist in MVP: %s" % module_path
+		)
 
 
 # --- GUT harness self-check -----------------------------------------------------------

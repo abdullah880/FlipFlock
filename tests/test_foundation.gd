@@ -75,8 +75,8 @@ func test_board_bounds_match_data_dictionary() -> void:
 func test_resolution_window_additive_budget() -> void:
 	# escape + wave + settle = 550 exactly (FSD §34 / TDD §13 hard budget).
 	assert_eq(
-			GameConstants.ESCAPE_ANIM_MS + GameConstants.WAVE_ANIM_MS + GameConstants.SETTLE_ANIM_MS,
-			GameConstants.RESOLUTION_WINDOW_MAX_MS
+		GameConstants.ESCAPE_ANIM_MS + GameConstants.WAVE_ANIM_MS + GameConstants.SETTLE_ANIM_MS,
+		GameConstants.RESOLUTION_WINDOW_MAX_MS
 	)
 
 
@@ -154,19 +154,19 @@ func test_unknown_flag_query_defaults_false() -> void:
 
 func test_tdd_10_directory_structure_exists() -> void:
 	var required_dirs := [
-			"res://src/core",
-			"res://src/gameplay",
-			"res://src/ui/screens",
-			"res://src/ui/widgets",
-			"res://src/services",
-			"res://assets/sprites",
-			"res://assets/ui",
-			"res://assets/fx",
-			"res://assets/audio/music",
-			"res://assets/audio/sfx",
-			"res://assets/fonts",
-			"res://data/levels",
-			"res://tests",
+		"res://src/core",
+		"res://src/gameplay",
+		"res://src/ui/screens",
+		"res://src/ui/widgets",
+		"res://src/services",
+		"res://assets/sprites",
+		"res://assets/ui",
+		"res://assets/fx",
+		"res://assets/audio/music",
+		"res://assets/audio/sfx",
+		"res://assets/fonts",
+		"res://data/levels",
+		"res://tests",
 	]
 	for dir_path in required_dirs:
 		assert_true(DirAccess.dir_exists_absolute(dir_path), "missing required dir: %s" % dir_path)
@@ -177,9 +177,9 @@ func test_no_post_mvp_service_modules_in_mvp_import_graph() -> void:
 	# Phase 0 asserts the stronger, simpler contract: the documented Post-MVP
 	# module files (ad/iap/analytics managers) do not exist yet at all.
 	var post_mvp_modules := [
-			"res://src/services/ad_manager.gd",
-			"res://src/services/iap_manager.gd",
-			"res://src/services/analytics.gd",
+		"res://src/services/ad_manager.gd",
+		"res://src/services/iap_manager.gd",
+		"res://src/services/analytics.gd",
 	]
 	for module_path in post_mvp_modules:
 		assert_false(ResourceLoader.exists(module_path), "Post-MVP module must not exist in MVP: %s" % module_path)

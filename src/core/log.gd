@@ -7,6 +7,7 @@ extends Node
 
 enum Level { DEBUG, INFO, WARN, ERROR }
 
+
 const _RELEASE_MIN_LEVEL := Level.WARN
 const _DEV_MIN_LEVEL := Level.DEBUG
 
@@ -15,6 +16,7 @@ var _min_level: int = _DEV_MIN_LEVEL
 var _file_logging: bool = false
 var _file_path: String = ""
 var _file: FileAccess
+
 
 func _init() -> void:
 	# In exported (release) builds, drop DEBUG/INFO; in editor/dev headless runs, keep all.

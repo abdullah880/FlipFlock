@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document | DEVELOPMENT_LOG.md |
-| Version | 1.1 |
-| Date | 2026-12-11 |
-| Status | Phase 0 executed 2026-12-11 (completion report delivered; awaiting approval for Phase 1) |
+| Version | 1.2 |
+| Date | 2026-12-12 |
+| Status | Phase 0 executed 2026-12-11; Phase 1 executed 2026-12-12 (completion report delivered; awaiting approval for Phase 2) |
 | Rules | Records only what actually happened. No fabricated activity. Planned work is labeled as planned. |
 
 ## 1. Project History
@@ -14,14 +14,16 @@
 
 ## 2. Development Milestones
 
-None reached yet. First planned milestone: M0 / Phase 0 project foundation ([roadmap.md](roadmap.md)), pending designer approval to start (see [AGENTS.md](AGENTS.md) §17–18).
+M0 (Phase 0) recorded 2026-12-11; M1 (Phase 1) recorded 2026-12-12 — both with executed-test evidence (§3 and the phase entries below). Next planned milestone: M2 / Phase 2 gameplay state and recovery ([roadmap.md](roadmap.md)), pending approval to start (see [AGENTS.md](AGENTS.md) §17–18).
 
 ## 3. Phase Completion Records
 
 | Phase | Status | Evidence |
 |---|---|---|
-| Documentation phase (pre-P0) | COMPLETED 2026-12-12 | This entry; files listed below |
-| P0–P9 | NOT STARTED | — |
+| Documentation phase (pre-P0) | COMPLETED 2026-12-12 | [DOC-INIT] entry below |
+| P0 | COMPLETED 2026-12-11 | [P0] entry below (report delivered) |
+| P1 | COMPLETED 2026-12-12 | [P1] entry below (report delivered; awaiting Phase 2 approval) |
+| P2–P9 | NOT STARTED | — |
 
 ## 4. Implementation Changes
 
@@ -46,7 +48,8 @@ None — no code exists, hence no bugs. This section will be used from Phase 0 o
 
 | Date | Test | Command | Result | Evidence |
 |---|---|---|---|---|
-| 2026-12-12 | — | none | No tests have been executed; no test suite exists yet | n/a |
+| 2026-12-11 | Foundation suite (P0) | `godot --headless --path . -s tests/run_all.gd` | 21/21, 76 asserts, exit 0 | [P0] entry below |
+| 2026-12-12 | Full suite (P0+P1) | same gate command | **66/66, 483 asserts, exit 0** | [P1] entry below |
 
 ## 9. Known Limitations
 
@@ -168,3 +171,63 @@ Executed Phase 0 per roadmap.md §6 / TASK-001..010: repo + documentation packag
 ### Checklist References
 
 TASK-001..010 (§1 of CHECKLIST.md): 8 DONE with verification evidence, TASK-006 partial (CI files + local gate; PR-run unverifiable), TASK-007 BLOCKED (environment). Phase 0 completion report delivered; **stopped awaiting explicit approval for Phase 1**.
+
+---
+
+## 2026-12-12 — [P1] — Phase 1: Core Gameplay Model (M1)
+
+### Summary
+
+Executed Phase 1 per roadmap.md §6 (P1) / CHECKLIST TASK-011..021, after the designer's "continue with next phase" instruction authorized the Phase 1 start. Delivered: LevelData strict schema-v2 parser (E-002 collect-all, never crashes); LevelManager registry (DEC-002 array root applied as working default; E-003 return-code contract; sequential unlock per GDD §9.1); GridModel as the single rules home for the Phase 1 subset — R1 occupancy, R3 `IS_VALID_ESCAPE` (first-blocker reporting), R5 escape commit with the removal-before-rotation guarantee, basic R6 wave for the MVP standard-bird content class, `state_key()` canonical hashing (FR-044); the minimal BoardView rendering any level JSON (M1 exit criterion) plus the "Rescued X / N" HUD derivation (FR-012); and the module-dependency / single-rules-home audits as continuous GUT tests. **66/66 tests green (483 asserts, exit 0); gdformat/gdlint clean; headless boot check green.**
+
+### Files Changed
+
+- Created: `src/core/level_data.gd` (TASK-013), `src/core/level_manager.gd` (TASK-014), `src/core/grid_model.gd` (TASK-015..019), `src/gameplay/board_view.gd` (minimal P1 view; M1 exit criterion), `tests/test_grid_model.gd` (45 tests: T01–T05, 17 schema negatives, 7 LevelManager, 5 board-view, 3 audits, timing).
+- Reformatted (gdformat normalization, whitespace only — DEC-009 gate 3): `src/core/{game_constants,directions,log,feature_flags}.gd`, `tests/{run_all,test_foundation}.gd`.
+- Updated same-change (AGENTS §14): `CHECKLIST.md` (§2–§4 statuses + Phase 1 note), `DEVELOPMENT_LOG.md` (this entry; §2/§3/§8 refreshed), `TDD.md` (CR-015 added to §38.2).
+- Environment re-acquired after sandbox recycling: Godot 4.3-stable binary (SHA-256 re-verified per tools/TOOLCHAIN.md), `.godot` import cache rebuilt, `.gdignore` markers restored. No toolchain change (DEC-001 values held).
+
+### Implementation Details
+
+- LevelData.parse collects ALL E-002 violations (never first-fail); runtime encoding converts dir chars to the int enum; compass keeps the -1 sentinel; entities sorted ascending id (canonical scan order). `parse_level_id` accepts both "w1_04" (GDD examples) and "w1_4" (§10.1 schema) — see CR-015.
+- LevelManager normalizes Godot's JSON floats at the boundary (parse_string returns FLOAT for every number on 4.3 — verified): integral floats become int before LevelData.parse; fractional values stay float and fail the strict int checks, preserving strictness. Registry enforces structural validity only; the exactly-15-per-world content gate stays with the Phase 3/4 validator (module-header scope note).
+- GridModel.try_escape commit order: validate → remove → moves+1 → `bird_escaped` → wave (row ∪ column survivors, ascending id, +90° CW each) → `rotation_applied([{id,from,to}])`. Blocked path is fully inert (R4) and emits `move_failed(bird_id, Vector2i blocked_at)`. `board_cleared`/`deadlock_reached` are declared but not yet emitted — R8/R9 evaluation is Phase 2 (TASK-028/029), documented in the module header.
+- state_key format: `"%d:%s;"` per living bird, ascending id; compass uses 'X' (GDD §5.2).
+- BoardView: gray-box placeholders only (ASSET_MANIFEST §13; the PROVISIONAL palette is not used by rendering); `render_text()` ASCII dump is the headless M1 evidence; `compute_cell_size` implements the UI-010 ≥44 dp floor.
+
+### Architectural Decisions (with DEC/CR refs)
+
+- **CR-015 (new)**: DATA_DICTIONARY §2/§24.1 id examples (zero-padded "w1_04") vs §10.1 schema pattern (no leading zero) — recorded in TDD §38.2; both forms accepted, normalized to int world/index; designer ratification requested.
+- **DEC-002 [PROPOSED]** applied as the working default (it is listed in roadmap P1's own scope); still [PROPOSED] in TDD §38.1 — required before Phase 4 tooling.
+- Phase discipline: R7 special-type wave policy (T09–T11), snapshots/undo (T13–T14), win/deadlock evaluation and emission (T15–T16) deliberately NOT implemented — roadmap P2 scope (TASK-022..030); boundary documented in grid_model.gd's header.
+
+### Tests Executed
+
+| Test | Command | Result |
+|---|---|---|
+| Full suite (foundation + Phase 1) | `godot --headless --path . -s tests/run_all.gd` | **66/66 passing, 483 asserts, exit 0** (T01–T05, 17 schema negatives, 7 LevelManager, 5 board view, 3 audits, NFR-003 timing) |
+| Style gate 3 (DEC-009) | `gdformat --check src tests` + `gdlint src tests` | both exit 0, no findings |
+| Headless boot | `godot --headless --path . --quit-after 10` | exit 0; boot log line emitted |
+| NFR-003 companion | in-suite (`test_level_load_within_budget`) | best-of-3 parse+model+state_key < 100 ms |
+
+### Problems Encountered / Resolution
+
+- `JSON.parse_string` returns FLOAT for every number → fixture world files failed strict int checks. Fixed with integral-float normalization at the LevelManager JSON boundary (in-module doc comment); fractional values still fail, preserving strictness.
+- GDScript has no tuple destructuring in `for` (`for a, b in pairs` is a parse error) → indexed pairs.
+- GDScript lambdas capture locals BY VALUE → scalar capture state in signal tests rewritten with container references (order arrays and capture dicts).
+- `Dictionary.set()` does not exist in Godot 4 → `b["dir"] = to_dir` (wave mutation).
+- gdlint counts tab as 8 columns for line length; consts must precede vars (class-definitions-order); `max-public-methods` disabled inline for the two test files (suites naturally exceed 20 methods). All normalized; both style gates now exit 0.
+- Sandbox recycling had wiped `tools/` binaries, the `.godot` import cache, and the `.gdignore` markers — re-acquired/rebuilt before testing; engine SHA-256 re-verified against TOOLCHAIN.md.
+
+### Remaining Issues
+
+- On-device board rendering is Phase 5 (TASK-045); this phase's view is the minimal headless-verifiable one the roadmap P1 scope specifies.
+- T06–T16 (Phase 2 tests) not implemented — Phase 2 scope by design.
+- Pre-existing repo upload gaps (unchanged this phase, from the Phase 0 upload): `addons/gut/**` not yet on GitHub (~100 text files pushable via API; 17 binary files — fonts/images — require a local `git push` by the designer; the GitHub API tools are text-only); `.github/workflows/*` held back until the vendored GUT lands, otherwise CI's unit-tests job would show a permanently red signal with no diagnostic value; `icon_placeholder.png`(+`.import`) is binary-only. None of these affect local verification (all gates green locally).
+- **2026-12-11 upload attempt (this environment): BLOCKED — no GitHub write credentials.** The earlier API-built remote commits (through `546c403`, Phase 1 core) were made from an environment with GitHub plugin tools; this sandbox has neither those tools nor any usable token (endpoint token rejected by GitHub, 401; no `gh`, no SSH keys, anonymous writes rejected). Local Phase 1 work is fully committed locally (`0c3f2bc` core+tests, `b9c67e8` docs+style; 11 commits). A verified 4-commit upload plan for the 150-file delta (129 `addons/gut` incl. 20 binaries, 2 workflows, icon+scripts+`.gitignore`, Phase 1 fixes incl. the corrected `level_data.gd` over the remote's broken pre-fix version) is fully prepared and self-verified in `scripts/github_upload.py` — one command completes it: `python3 scripts/github_upload.py <GITHUB_TOKEN>` (PAT with repo write scope), run from any environment with the token. It appends on top of the existing remote history, byte-exact, with per-commit and final 150-file verification built in.
+
+### Checklist References
+
+TASK-011..021 — all DONE with evidence (CHECKLIST.md §2–§4 + Phase 1 note). TASK-022..098 remain NOT STARTED.
+
+**Blocking approvals at report time:** Phase 2 start; CR-015 ratification; DEC-013 (Phase 2 prerequisite, TDD §38.1); DEC-002 remains [PROPOSED] (needed before Phase 4).

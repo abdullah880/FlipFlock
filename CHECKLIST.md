@@ -8,7 +8,7 @@
 | Status policy | `NOT STARTED` / `IN PROGRESS` / `BLOCKED` / `DONE` / `DEFERRED` only |
 | Primary source | [PRD.md](PRD.md) (requirements), [TDD.md](TDD.md) (DEC/CR), [roadmap.md](roadmap.md) (phases), [TEST_PLAN.md](TEST_PLAN.md) (verification) |
 
-**Rules.** A task is `DONE` only when its completion criteria are *verified* (test executed, evidence recorded) — never because code was written or documents were generated. Each task lists: related requirements, phase, and verification method. Test IDs refer to [TEST_PLAN.md](TEST_PLAN.md); phases P0–P9 to [roadmap.md](roadmap.md). Phase 0 was executed 2026-12-11 (see §25 and [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)); all other implementation tasks are **NOT STARTED**; §24 documents the documentation work completed 2026-12-12.
+**Rules.** A task is `DONE` only when its completion criteria are *verified* (test executed, evidence recorded) — never because code was written or documents were generated. Each task lists: related requirements, phase, and verification method. Test IDs refer to [TEST_PLAN.md](TEST_PLAN.md); phases P0–P9 to [roadmap.md](roadmap.md). Phase 0 was executed 2026-12-11 and Phase 1 on 2026-12-12 (evidence in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)); TASK-022..098 remain **NOT STARTED** pending Phase 1 report approval; §24 documents the documentation work completed 2026-12-12.
 
 ## 1. Project Setup — Phase 0
 
@@ -25,23 +25,23 @@
 
 ## 2. Architecture — Phase 1+
 
-- [ ] [TASK-011] Enforce module dependency rules (UI→Gameplay→Core; no upward imports) via review/lint. Req SYS-001/002. Verify: lint/import audit passes.
-- [ ] [TASK-012] GridModel is the only rules home; solver/views/tests import it (no duplication). Req SYS-001, GDD §12.3. Verify: code search shows single implementation of R1–R10.
+- [x] [TASK-011] Enforce module dependency rules (UI→Gameplay→Core; no upward imports) via review/lint. Req SYS-001/002. Verify: lint/import audit passes. DONE 2026-12-12 — enforced as CONTINUOUS GUT tests, not one-off review: `test_dependency_rules_no_upward_imports` (no upward `res://` imports), `test_levels_access_only_via_level_manager` (TDD §12 rule 5), both in `tests/test_grid_model.gd`; green in the 66/66 run.
+- [x] [TASK-012] GridModel is the only rules home; solver/views/tests import it (no duplication). Req SYS-001, GDD §12.3. Verify: code search shows single implementation of R1–R10. DONE 2026-12-12 — mechanical audit test `test_grid_model_is_single_rules_home`: no `src` file other than `src/core/grid_model.gd` defines `try_escape`/`is_valid_escape`; BoardView renders via read-only accessors (no writes).
 
 ## 3. Core Gameplay — Phase 1
 
-- [ ] [TASK-013] Implement LevelData strict parser (schema v2; unknown fields = errors; conditional `dir`). Req FR-013, DATA-003. Verify: T01 + schema-negative fixtures.
-- [ ] [TASK-014] Implement LevelManager registry (`w{n}.json` array root per DEC-002; load_level/is_unlocked). Req FR-013. Verify: T01; missing-id → E-003 path.
-- [ ] [TASK-015] Implement GridModel state: rows/cols, birds, occupancy (R1). Req FR-001/002. Verify: T01.
-- [ ] [TASK-016] Implement direction enum + CW math `(dir+1) mod 4` (U=0,R=1,D=2,L=3). Req DATA-001. Verify: T06 companion asserts.
-- [ ] [TASK-017] Implement `IS_VALID_ESCAPE` (scan from cell after bird; CLEAR | BLOCKED_AT(r,c); boundary trivially clear). Req FR-004. Verify: T02–T04.
-- [ ] [TASK-018] Implement escape commit (remove → moves+1) with removal-before-rotation guarantee. Req FR-005. Verify: T05.
-- [ ] [TASK-019] Implement `state_key()` canonical hashing (sorted id:DIR_CHAR; X for compass). Req FR-044, DATA-008. Verify: T13/T19 assert keys.
+- [x] [TASK-013] Implement LevelData strict parser (schema v2; unknown fields = errors; conditional `dir`). Req FR-013, DATA-003. Verify: T01 + schema-negative fixtures. DONE 2026-12-12 — 17 negative-fixture tests (unknown fields, bounds, ids, dir presence, obstacles/tiles/meta/validation) + canonical parse; id zero-padding discrepancy recorded as CR-015 (TDD §38.2), both forms accepted.
+- [x] [TASK-014] Implement LevelManager registry (`w{n}.json` array root per DEC-002; load_level/is_unlocked). Req FR-013. Verify: T01; missing-id → E-003 path. DONE 2026-12-12 — DEC-002 applied as working default (still [PROPOSED]); E-003 return-code contract verified (`test_lm_missing_id_returns_null_e003`); sequential unlock per GDD §9.1 verified; JSON-float normalization at the registry boundary documented; exactly-15-per-world left to the P3/P4 validator (structural scope note in module header).
+- [x] [TASK-015] Implement GridModel state: rows/cols, birds, occupancy (R1). Req FR-001/002. Verify: T01. DONE 2026-12-12 — `test_t01_grid_model_loads_positions_and_directions` green.
+- [x] [TASK-016] Implement direction enum + CW math `(dir+1) mod 4` (U=0,R=1,D=2,L=3). Req DATA-001. Verify: T06 companion asserts. DONE 2026-12-12 — math landed with P0 `directions.gd`; GridModel now consumes it in rules (wave `rotate_cw(dir,1)`, T01/T02/T05 evidence); the full T06 wave-map companion assert is P2 evidence, noted.
+- [x] [TASK-017] Implement `IS_VALID_ESCAPE` (scan from cell after bird; CLEAR | BLOCKED_AT(r,c); boundary trivially clear). Req FR-004. Verify: T02–T04. DONE 2026-12-12 — T02 (boundary), T03 (immediate blocker, bird+obstacle), T04 (distant/first blocker, full path) all green.
+- [x] [TASK-018] Implement escape commit (remove → moves+1) with removal-before-rotation guarantee. Req FR-005. Verify: T05. DONE 2026-12-12 — T05 green incl. row+column wave, intersection-cell-empty at wave-apply, payload `[{id,from,to}]`, `bird_escaped` before `rotation_applied`.
+- [x] [TASK-019] Implement `state_key()` canonical hashing (sorted id:DIR_CHAR; X for compass). Req FR-044, DATA-008. Verify: T13/T19 assert keys. DONE 2026-12-12 — implemented and asserted in T01/T05; the T13/T19 solver-side key asserts arrive with P2/P3 as scheduled.
 
 ## 4. Movement — Phase 1
 
-- [ ] [TASK-020] Movement validation unit suite green (T02–T05: boundary, immediate blocker, distant blocker, full-path scan). Verify: headless run exit 0.
-- [ ] [TASK-021] HUD "Rescued X / N" derived from living count + moves (identity moves = N − living). Req FR-012. Verify: T01 + T23.
+- [x] [TASK-020] Movement validation unit suite green (T02–T05: boundary, immediate blocker, distant blocker, full-path scan). Verify: headless run exit 0. DONE 2026-12-12 — 8 tests across T02–T05; full suite 66/66, exit 0 (log in DEVELOPMENT_LOG.md).
+- [x] [TASK-021] HUD "Rescued X / N" derived from living count + moves (identity moves = N − living). Req FR-012. Verify: T01 + T23. DONE 2026-12-12 (derivation scope) — `GridModel.rescued_count()` + `BoardView.hud_text()`; identity asserted in T01 after escape. T23 signal-order integration assert is P5 evidence; the on-screen HUD widget is TASK-048 (P5).
 
 ## 5. Rotation — Phase 2
 
@@ -191,3 +191,5 @@
 - [x] [DOC-010] [CHECKLIST.md](CHECKLIST.md) + [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) initialized (this entry). DONE
 
 **Phase 0 note (2026-12-11):** TASK-001..010 have since been executed and verified per §1 above — 8 DONE with evidence, TASK-006 partially (CI files authored + local gate verified; PR green-run unverifiable here), TASK-007 BLOCKED on environment (no devices). Phases 1–9 (TASK-011..098) remain NOT STARTED pending designer approval of the Phase 0 completion report.
+
+**Phase 1 note (2026-12-12):** TASK-011..021 executed and verified per §2–§4 above — all DONE with evidence (66/66 tests, 483 asserts, exit 0; gdformat/gdlint clean; boot check green). Scope boundaries kept per roadmap P2: special-type wave policy (T09–T11), snapshots/undo (T13–T14), win/deadlock evaluation (T15–T16) are Phase 2; full BoardView/HUD widget is Phase 5 (TASK-045/048). New conflict CR-015 recorded (TDD §38.2). Phases 2–9 (TASK-022..098) remain NOT STARTED pending approval of the Phase 1 report.

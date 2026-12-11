@@ -237,7 +237,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 			for coord in ["row", "col"]:
 				if not (ed.get(coord) is int):
 					errors.append("E-002: %s.%s must be an integer" % [path, coord])
-					bad = true
+				bad = true
 			if (ed.get("row") is int) and (ed.get("col") is int):
 				var rr: int = ed.get("row")
 				var cc: int = ed.get("col")
@@ -344,7 +344,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 									"dir": Directions.from_char(td.get("dir")),
 								}
 							)
-					)
+						)
 				else:
 					bad = true
 
@@ -409,7 +409,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 									"kind": od.get("kind"),
 								}
 							)
-					)
+						)
 				else:
 					bad = true
 
@@ -430,10 +430,10 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				meta_ok = false
 		if not BANDS.has(md.get("band")):
 			errors.append("E-002: meta.band must be one of %s" % str(BANDS))
-			meta_ok = false
+				meta_ok = false
 		if not (md.get("mechanicTags") is Array):
 			errors.append("E-002: meta.mechanicTags must be an array of non-empty strings")
-			meta_ok = false
+				meta_ok = false
 		else:
 			for tag in md.get("mechanicTags"):
 					if not (tag is String) or (tag as String).is_empty():
@@ -441,10 +441,10 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						meta_ok = false
 		if not (md.get("uniqueOrder") is bool):
 			errors.append("E-002: meta.uniqueOrder must be a boolean")
-			meta_ok = false
+				meta_ok = false
 		if md.has("authorNote") and not (md.get("authorNote") is String):
 			errors.append("E-002: meta.authorNote must be a string")
-			meta_ok = false
+				meta_ok = false
 		if not meta_ok:
 			bad = true
 		else:
@@ -470,27 +470,27 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				errors.append("E-002: validation.solvable must be a boolean")
 				val_ok = false
 			for num_field in ["firstMoveBranching", "forcedDepth"]:
-				if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
-					errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
+					if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
+						errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
+						val_ok = false
+				if not (vd.get("solverMs") is int) and not (vd.get("solverMs") is float):
+						errors.append("E-002: validation.solverMs must be a number >= 0")
 					val_ok = false
-			if not (vd.get("solverMs") is int) and not (vd.get("solverMs") is float):
-				errors.append("E-002: validation.solverMs must be a number >= 0")
-				val_ok = false
-			elif (
-					(vd.get("solverMs") is int or vd.get("solverMs") is float)
-					and vd.get("solverMs") < 0
-				):
-				errors.append("E-002: validation.solverMs must be a number >= 0")
-				val_ok = false
-			if not val_ok:
-				bad = true
-			else:
-				out_validation = {
-						"solvable": vd.get("solvable"),
-						"firstMoveBranching": vd.get("firstMoveBranching"),
-						"forcedDepth": vd.get("forcedDepth"),
-						"solverMs": vd.get("solverMs"),
-					}
+				elif (
+						(vd.get("solverMs") is int or vd.get("solverMs") is float)
+						and vd.get("solverMs") < 0
+					):
+						errors.append("E-002: validation.solverMs must be a number >= 0")
+					val_ok = false
+				if not val_ok:
+					bad = true
+				else:
+					out_validation = {
+							"solvable": vd.get("solvable"),
+							"firstMoveBranching": vd.get("firstMoveBranching"),
+							"forcedDepth": vd.get("forcedDepth"),
+							"solverMs": vd.get("solverMs"),
+						}
 
 	if bad or not errors.is_empty():
 		return null

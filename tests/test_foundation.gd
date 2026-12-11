@@ -167,14 +167,14 @@ func test_tdd_10_directory_structure_exists() -> void:
 		"res://src/ui/screens",
 		"res://src/ui/widgets",
 		"res://src/services",
-		"res://src/assets/sprites",
-		"res://src/assets/ui",
-		"res://src/assets/fx",
-		"res://src/assets/audio/music",
-		"res://src/assets/audio/sfx",
-		"res://src/assets/fonts",
-		"res://src/data/levels",
-		"res://src/tests",
+		"res://assets/sprites",
+		"res://assets/ui",
+		"res://assets/fx",
+		"res://assets/audio/music",
+		"res://assets/audio/sfx",
+		"res://assets/fonts",
+		"res://data/levels",
+		"res://tests",
 	]
 	for dir_path in required_dirs:
 		assert_true(DirAccess.dir_exists_absolute(dir_path), "missing required dir: %s" % dir_path)

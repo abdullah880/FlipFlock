@@ -1,0 +1,15 @@
+skills/
+node_modules/
+# Toolchain binaries/downloads (only tools/TOOLCHAIN.md is committed)
+tools/*
+!tools/TOOLCHAIN.md
+# Godot import cache (regenerated on import)
+.godot/
+# Hermetic toolchain homes (never commit binaries/SDKs/keystores)
+.godot-home/
+# Local build artifacts
+build/
+# Android gradle build outputs (regenerable; template source IS committed)
+android/build/build/
+# Godot crash dumps
+*.dmp

@@ -366,7 +366,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				var o = olist[i]
 				var path := "obstacles[%d]" % i
 				if not (o is Dictionary):
-					errors.append("E-002: %s must be an object" % path)
+				errors.append("E-002: %s must be an object" % path)
 					bad = true
 					continue
 				var od: Dictionary = o

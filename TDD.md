@@ -571,6 +571,7 @@ MVP: no network permission, no accounts, no PII, saves local-only under `user://
 | CR-012 | §12.7 | MVP has no crash reporting/analytics | Beta stability measurement depends on store dashboards + manual logs | Record as accepted limitation | No |
 | CR-013 | §12.3 diagram vs module table/folders | GameController missing from module table and folder structure | Gameplay FSM has no specified home | DEC-013 | Yes |
 | CR-014 | §6.3 typo "Post-MPM" | Editorial: means Post-MVP | None | Editorial note | No (record) |
+| CR-015 | DATA_DICTIONARY §2, §24.1 vs §10.1 | Level-id examples use zero-padded two-digit indexes ("w1_04", "w3_07") while the §10.1 schema pattern `^w[1-8]_(?:[1-9]\|1[0-5])$` forbids the leading zero | A strict parser would reject the GDD's own canonical example — the T01 fixture is "w1_04" (GDD §13.2) | Accept BOTH forms and normalize to int world/index (implemented Phase 1 in `LevelData.parse_level_id`; `LevelManager._sibling_id` emits the padded form) | Yes |
 
 ### 38.3 Unresolved-question policy
 

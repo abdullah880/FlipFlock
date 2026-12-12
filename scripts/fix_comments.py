@@ -31,7 +31,7 @@ FIXES = {
         ),
         (
             "\t## ASCII dump of the CURRENT rendered board (headless \"displays any level JSON\"\n\t\t# evidence — M1 exit criterion). Birds render their direction char (compass\n\t\t# 'X'), obstacles '#', one-way tiles their lowercase pass-direction char;\n\t\t# empty cells '.'. A bird standing on a tile renders as the bird char (the\n\t\t# tile-under-bird edge case is T35, Phase 5+).\nfunc render_text()",
-            "\t## ASCII dump of the CURRENT rendered board (headless \"displays any level JSON\"\n\t\t# evidence — M1 exit criterion). Birds render their direction char (compass\n\t\t# 'X'), obstacles '#', one-way tiles their lowercase pass-direction char;\n\t\t# empty cells '.'. A bird standing on a tile renders as the bird char (the\n\t\t# tile-under-bird edge case is T35, Phase 5+).\nfunc render_text()",
+            "\t## ASCII dump of the CURRENT rendered board (headless \"displays any level JSON\"\n\t## evidence — M1 exit criterion). Birds render their direction char (compass\n\t## 'X'), obstacles '#', one-way tiles their lowercase pass-direction char;\n\t## empty cells '.'. A bird standing on a tile renders as the bird char (the\n\t## tile-under-bird edge case is T35, Phase 5+).\nfunc render_text()",
         ),
         (
             "\t## Builds the board from a level + its live model state. Call again after any\n\t\t# committed change to re-render (views poll state; they receive no writes).\nfunc display(",

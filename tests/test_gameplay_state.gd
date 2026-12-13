@@ -105,8 +105,8 @@ func test_t06_row_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-			3,
-			2
+				3,
+				2
 		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
@@ -115,9 +115,9 @@ func test_t06_row_survivors_rotate_cw_full_map() -> void:
 		assert_eq(cap["changes"].size(), 1, "exactly one wave entry")
 		assert_eq(
 			cap["changes"][0],
-				{"id": 1, "from": from_dir, "to": (from_dir + 1) % 4},
-				"payload contract [{id, from, to}] (TASK-024)"
-			)
+			{"id": 1, "from": from_dir, "to": (from_dir + 1) % 4},
+			"payload contract [{id, from, to}] (TASK-024)"
+		)
 
 
 func test_t06_row_waves_compose_across_successive_escapes() -> void:
@@ -151,8 +151,8 @@ func test_t07_column_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-			2,
-			3
+				2,
+				3
 		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)

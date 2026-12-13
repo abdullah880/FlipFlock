@@ -15,7 +15,7 @@ TDD v1.0, 2026-12-12. Authoritative technical companion to the GDD. Change contr
 
 ## 2. Purpose and Technical Scope
 
-Define how Flip Flock is engineered so that a solo developer and AI coding agents can implement it without architectural guesswork. Scope: the complete Godot project — logic core, gameplay presentation, UI screens, services (save, audio, haptics), solver/validator tooling, CI, Android/iOS export. Post-MVP systems (ads, IAP, analytics, hints) are specified only to the extent needed to keep their seams behind interfaces (§22.10, §12 of the GDD); their internals are out of scope.
+Define how Flip Flock is engineered so a solo developer and AI coding agents can implement it without architectural guesswork. Scope: the complete Godot project — logic core, gameplay presentation, UI screens, services (save, audio, haptics), solver/validator tooling, CI, Android/iOS export. Post-MVP systems (ads, IAP, analytics, hints) are specified only to the extent needed to keep their seams behind interfaces (§22.10, §12 of the GDD); their internals are out of scope.
 
 ## 3. Technical Assumptions and Constraints
 
@@ -551,7 +551,7 @@ MVP: no network permission, no accounts, no PII, saves local-only under `user://
 | DEC-010 | Safe-area insets applied to HUD/board placement | PROPOSED | GDD lacks explicit notch guidance; device matrix includes notched devices | Required (Phase 5) |
 | DEC-011 | iOS silent switch: music muted, SFX follow OS default behavior | PROPOSED | GDD is silent; OS-default is least surprising | Required (Phase 7) |
 | DEC-012 | Solver request_id generation counter for stale-result rejection | PROPOSED | Implements GDD §10.2 "state changes discard the result" concretely | Required (Phase 3) |
-| DEC-013 | Add `src/gameplay/game_controller.gd` (gameplay FSM owning GridModel) | PROPOSED | Resolves CR-013: GameController exists in GDD §12.3 diagram but not module table/folders | Required (Phase 2) |
+| DEC-013 | Add `src/gameplay/game_controller.gd` (gameplay FSM owning GridModel) | **APPROVED 2026-12-14** | Resolves CR-013: GameController exists in GDD §12.3 diagram but not module table/folders | Approved via the designer's explicit Phase 2 start instruction (“Continue to Next Phase”, 2026-12-14), which unblocked this P2 prerequisite; recorded in DEVELOPMENT_LOG [P2] |
 
 ### 38.2 Conflict register (CR)
 
@@ -572,6 +572,8 @@ MVP: no network permission, no accounts, no PII, saves local-only under `user://
 | CR-013 | §12.3 diagram vs module table/folders | GameController missing from module table and folder structure | Gameplay FSM has no specified home | DEC-013 | Yes |
 | CR-014 | §6.3 typo "Post-MPM" | Editorial: means Post-MVP | None | Editorial note | No (record) |
 | CR-015 | DATA_DICTIONARY §2, §24.1 vs §10.1 | Level-id examples use zero-padded two-digit indexes ("w1_04", "w3_07") while the §10.1 schema pattern `^w[1-8]_(?:[1-9]\|1[0-5])$` forbids the leading zero | A strict parser would reject the GDD's own canonical example — the T01 fixture is "w1_04" (GDD §13.2) | Accept BOTH forms and normalize to int world/index (implemented Phase 1 in `LevelData.parse_level_id`; `LevelManager._sibling_id` emits the padded form) | Yes |
+| CR-016 | TDD §16 FSM diagram vs §29 State enum | §16 shows a LOAD_FAILED state; the normative §29 enum has no such member | Retry-card wiring (GDD §6.5) had no specified code representation | Both normative contracts honored unmodified: a failed load HOLDS LOADING and surfaces `GameController.load_errors()` for the Phase 5 Retry card; no new state or signal invented (implemented Phase 2) | No (record; designer may request a LOAD_FAILED enum member) |
+| CR-017 | DATA_DICTIONARY §24.4 vs §24.5 + R5/R6 | Example snapshot shows bird 1 dir=3 (L) “after step 2”; the §24.5 solution path + one wave rotation (+1, R6) derive dir=2 (D) after bird 2's escape | None — illustrative example only; T13 asserts the rules-derived value (noted in `tests/test_gameplay_state.gd` header) | Correct §24.4 to dir 2 (editorial, upon ratification); tests always derive from rules, never from examples | No (record) |
 
 ### 38.3 Unresolved-question policy
 

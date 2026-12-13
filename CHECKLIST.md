@@ -8,7 +8,7 @@
 | Status policy | `NOT STARTED` / `IN PROGRESS` / `BLOCKED` / `DONE` / `DEFERRED` only |
 | Primary source | [PRD.md](PRD.md) (requirements), [TDD.md](TDD.md) (DEC/CR), [roadmap.md](roadmap.md) (phases), [TEST_PLAN.md](TEST_PLAN.md) (verification) |
 
-**Rules.** A task is `DONE` only when its completion criteria are *verified* (test executed, evidence recorded) — never because code was written or documents were generated. Each task lists: related requirements, phase, and verification method. Test IDs refer to [TEST_PLAN.md](TEST_PLAN.md); phases P0–P9 to [roadmap.md](roadmap.md). Phase 0 was executed 2026-12-11 and Phase 1 on 2026-12-12 (evidence in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)); TASK-022..098 remain **NOT STARTED** pending Phase 1 report approval; §24 documents the documentation work completed 2026-12-12.
+**Rules.** A task is `DONE` only when its completion criteria are *verified* (test executed, evidence recorded) — never because code was written or documents were generated. Each task lists: related requirements, phase, and verification method. Test IDs refer to [TEST_PLAN.md](TEST_PLAN.md); phases P0–P9 to [roadmap.md](roadmap.md). Phase 0 was executed 2026-12-11, Phase 1 on 2026-12-12 and Phase 2 on 2026-12-14 (evidence in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)); TASK-031..098 remain **NOT STARTED** pending Phase 2 report approval; §24 documents the documentation work completed 2026-12-12.
 
 ## 1. Project Setup — Phase 0
 
@@ -45,21 +45,23 @@
 
 ## 5. Rotation — Phase 2
 
-- [ ] [TASK-022] Implement wave collection (row XOR column; ascending id order) and atomic apply; escapee excluded; disjoint-set guarantee. Req FR-006. Verify: T06–T08.
-- [ ] [TASK-023] Implement defensive at-most-once-per-wave policy (double +2 once; locked/compass skipped — merged-flagged paths). Req GDD §3.4, §3.10. Verify: T09–T11.
-- [ ] [TASK-024] Wave payload contract `[{id, from, to}]` emitted via `rotation_applied` for presentation. Req SYS-004. Verify: T23 signal-order assert.
+- [x] [TASK-022] Wave collection (row ∪ column survivors; ascending id order; escapee excluded; row/column sets disjoint) + atomic apply — verified 2026-12-14: T06–T08 (full CW map, row/column composition, disjoint-set payload) in `tests/test_gameplay_state.gd`. Req FR-006.
+- [x] [TASK-023] Defensive at-most-once-per-wave policy — verified 2026-12-14: T09 (+2 exactly once), T10 (locked skipped), T11 (compass skipped + 4-direction swipe validation). Req GDD §3.4, §3.10.
+- [x] [TASK-024] Wave payload contract `[{id, from, to}]` via `rotation_applied` — verified 2026-12-14: asserted entry-by-entry in T06/T08/T09/T10/T11; T23 asserts the emission order. Req SYS-004.
 
 ## 6. Undo and Restart — Phase 2
 
-- [ ] [TASK-025] Snapshot push before every successful escape; contents per §3.9 contract (id/type/row/col/dir + moves). Req FR-010. Verify: T13 round-trip `state_key()` equality.
-- [ ] [TASK-026] Undo pop + byte-exact restore; unlimited; disabled at empty stack; blocked taps push nothing. Req FR-010. Verify: T13–T14.
-- [ ] [TASK-027] Restart: initial state restore, stack clear, confirmation only at ≥1 move. Req FR-011/045. Verify: T14 + FSD AC-R.
+- [x] [TASK-025] Snapshot push before every successful escape; contents per §3.9 (id/type/row/col/dir + moves; tiles/obstacles excluded) — verified 2026-12-14: T13 contract audit + round-trip; blocked-tap exclusion in T14. Req FR-010.
+- [x] [TASK-026] Undo pop + byte-exact restore; unlimited; disabled at empty stack; blocked taps push nothing — verified 2026-12-14: T13 (byte-exact, unlimited×3), T14 (empty-stack inert, no phantom pushes). Req FR-010.
+- [x] [TASK-027] Restart: initial state restore, stack clear, confirmation only at ≥1 move — verified 2026-12-14: T14/restart audits in `test_gameplay_state.gd` + `test_fsm_restart_confirmation_only_after_moves` (FR-045/AC-R, incl. confirmation disappearing after undo to 0 moves). Req FR-011/045.
 
 ## 7. Win and Deadlock — Phase 2
 
-- [ ] [TASK-028] Win detection at living count 0; empty wave no-op. Req FR-008. Verify: T15.
-- [ ] [TASK-029] Deadlock detection (non-empty + no valid escape), evaluated post-resolution only. Req FR-009. Verify: T16, T44.
-- [ ] [TASK-030] GameController FSM (DEC-013) with states LOADING/PLAYING/RESOLVING/WON/DEADLOCKED/PAUSED/EXIT. Req SYS-008. Verify: scripted transitions + T23.
+- [x] [TASK-028] Win detection at living count 0; empty wave no-op — verified 2026-12-14: T15 (Example 1 full solution; `board_cleared` exactly once, fired after `bird_escaped`; final empty wave emits nothing; no deadlock signal). Req FR-008.
+- [x] [TASK-029] Deadlock detection (non-empty + no valid escape), evaluated post-resolution only — verified 2026-12-14: T16 (Example 3 pattern: fires on the qualifying escape only; blocked taps / undo / restore never re-evaluate; recovery via undo+restart; reaching twice is legal). Req FR-009.
+- [x] [TASK-030] GameController FSM (DEC-013 APPROVED 2026-12-14) with states LOADING/PLAYING/RESOLVING/WON/DEADLOCKED/PAUSED/EXIT — verified 2026-12-14: scripted transitions in `tests/test_game_controller.gd` (12 tests: load→playing, unknown-level hold + error surface, blocked-tap feedback, RESOLVING cycles, win terminal guards, deadlock undo/restart/exit recovery, FR-045 rule, pause/resume/exit lifecycle, input-lock drops) + T23 full-loop signal order. Req SYS-008.
+
+**Phase 2 note (2026-12-14):** TASK-022..030 executed and verified per §5–§7 above — all DONE with evidence (suite 100/100, 756 asserts, exit 0; gdformat/gdlint clean; boot green; `game_controller.gd` landed per DEC-013). Scope boundaries kept per roadmap P3+: the runtime Deadlock *screen* is Phase 5 UI (FR-021) — the model signal + FSM state it consumes are done; initial-deadlock rejection is the Phase 3 validator gate (T44 companion); pause/resume presentation, the ≤550 ms window, and restart-during-window locking are Phase 5 AnimationCoordinator scope (the FSM input guards are in place). Special-type escape semantics boundary: double/locked escape via standard R3/R5 (only wave policy differs) until v1.1 content lands per DEC-007 — nothing invented. New conflicts CR-016 (LOAD_FAILED diagram vs §29 enum — held LOADING + `load_errors()` surface) and CR-017 (DATA_DICTIONARY §24.4 illustrative dir value) recorded in TDD §38.2. Phases 3–9 (TASK-031..098) remain NOT STARTED pending approval of the Phase 2 report.
 
 ## 8. Solver — Phase 3
 

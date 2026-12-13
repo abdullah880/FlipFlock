@@ -577,4 +577,4 @@ MVP: no network permission, no accounts, no PII, saves local-only under `user://
 
 ### 38.3 Unresolved-question policy
 
-Every CR marked "Yes" blocks the affected roadmap phase until the approves its DEC. Agents MUST NOT implement a proposed resolution as if final (see [AGENTS.md](AGENTS.md) §18). Questions requiring designer input should be raised as new CR entries, never resolved silently.
+Every CR marked "Yes" blocks the affected roadmap phase until the designer approves its DEC. Agents MUST NOT implement a proposed resolution as if final (see [AGENTS.md](AGENTS.md) §18). Questions requiring designer input should be raised as new CR entries, never resolved silently.

@@ -105,8 +105,8 @@ func test_t06_row_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-				3,
-				2
+			3,
+			2
 		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
@@ -151,8 +151,8 @@ func test_t07_column_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-				2,
-				3
+			2,
+			3
 		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)

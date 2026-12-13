@@ -179,12 +179,12 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"E-002: grid.cols must be %d-%d, got %s"
 						% [
 							GameConstants.GRID_MIN_COLS,
-								GameConstants.GRID_MAX_COLS,
-								str(grid.get("cols"))
-							]
-						)
+							GameConstants.GRID_MAX_COLS,
+							str(grid.get("cols"))
+						]
 					)
-					bad = true
+				)
+				bad = true
 
 	# --- entities ---------------------------------------------------------------
 	var out_entities: Array[Dictionary] = []
@@ -251,7 +251,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				if seen_cells.has(cell_key):
 					errors.append(
 						"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
-					)
+						)
 					bad = true
 				else:
 					seen_cells[cell_key] = true
@@ -290,8 +290,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"col": ed.get("col"),
 						"dir": dir_int,
 					}
-					)
 				)
+			)
 
 	# --- tiles (optional; Post-MVP content, schema fields exist now) -------------
 	var out_tiles: Array[Dictionary] = []
@@ -312,7 +312,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				var path := "tiles[%d]" % i
 				if not (t is Dictionary):
 					errors.append("E-002: %s must be an object" % path)
-					bad = true
+						bad = true
 					continue
 				var td: Dictionary = t
 				_check_unknown_fields(td, _ALLOWED_TILE, path, errors)
@@ -338,9 +338,9 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						out_tiles
 						. append(
 							{
-								"row": td.get("row"),
-								"col": td.get("col"),
-								"kind": td.get("kind"),
+							"row": td.get("row"),
+							"col": td.get("col"),
+							"kind": td.get("kind"),
 								"dir": Directions.from_char(td.get("dir")),
 							}
 						)
@@ -362,18 +362,19 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 			var ncols3 := (
 				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
 			)
+			)
 			for i in range(olist.size()):
 				var o = olist[i]
 				var path := "obstacles[%d]" % i
 				if not (o is Dictionary):
-				errors.append("E-002: %s must be an object" % path)
-					bad = true
+					errors.append("E-002: %s must be an object" % path)
+						bad = true
 					continue
 				var od: Dictionary = o
 				_check_unknown_fields(od, _ALLOWED_OBSTACLE, path, errors)
 				var obs_ok := true
 				if not OBSTACLE_KINDS.has(od.get("kind")):
-				errors.append("E-002: %s.kind must be 'solid'" % path)
+					errors.append("E-002: %s.kind must be 'solid'" % path)
 					obs_ok = false
 				for coord in ["row", "col"]:
 					if not (od.get(coord) is int):
@@ -390,23 +391,23 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					for eb in out_entities:
 						if eb.get("row") == orow and eb.get("col") == ocol:
 							errors.append(
-									"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
+								"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
 								)
-								obs_ok = false
+						obs_ok = false
 					for tb in out_tiles:
 						if tb.get("row") == orow and tb.get("col") == ocol:
 							errors.append(
-									"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
-								)
-								obs_ok = false
+								"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
+							)
+						obs_ok = false
 				if obs_ok:
 					(
 						out_obstacles
 						. append(
 							{
-								"row": od.get("row"),
-								"col": od.get("col"),
-								"kind": od.get("kind"),
+							"row": od.get("row"),
+							"col": od.get("col"),
+							"kind": od.get("kind"),
 							}
 						)
 					)
@@ -425,7 +426,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		if (
 			not (md.get("difficulty") is int)
 			or not (md.get("difficulty") >= 0 and md.get("difficulty") <= 100)
-			):
+		):
 			errors.append("E-002: meta.difficulty must be an integer 0-100")
 			meta_ok = false
 		if not BANDS.has(md.get("band")):
@@ -434,7 +435,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		if not (md.get("mechanicTags") is Array):
 			errors.append("E-002: meta.mechanicTags must be an array of non-empty strings")
 			meta_ok = false
-		else:
+			else:
 			for tag in md.get("mechanicTags"):
 				if not (tag is String) or (tag as String).is_empty():
 					errors.append("E-002: meta.mechanicTags entries must be non-empty strings")
@@ -470,27 +471,27 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				errors.append("E-002: validation.solvable must be a boolean")
 				val_ok = false
 			for num_field in ["firstMoveBranching", "forcedDepth"]:
-					if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
-						errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
-						val_ok = false
+				if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
+					errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
+					val_ok = false
 			if not (vd.get("solverMs") is int) and not (vd.get("solverMs") is float):
 				errors.append("E-002: validation.solverMs must be a number >= 0")
 				val_ok = false
 			elif (
-					(vd.get("solverMs") is int or vd.get("solverMs") is float)
-					and vd.get("solverMs") < 0
-				):
+				(vd.get("solverMs") is int or vd.get("solverMs") is float)
+				and vd.get("solverMs") < 0
+			):
 				errors.append("E-002: validation.solverMs must be a number >= 0")
 				val_ok = false
 			if not val_ok:
-					bad = true
-				else:
-					out_validation = {
-						"solvable": vd.get("solvable"),
-						"firstMoveBranching": vd.get("firstMoveBranching"),
-						"forcedDepth": vd.get("forcedDepth"),
-						"solverMs": vd.get("solverMs"),
-					}
+				bad = true
+			else:
+				out_validation = {
+					"solvable": vd.get("solvable"),
+					"firstMoveBranching": vd.get("firstMoveBranching"),
+					"forcedDepth": vd.get("forcedDepth"),
+					"solverMs": vd.get("solverMs"),
+				}
 
 	if bad or not errors.is_empty():
 		return null
@@ -563,7 +564,7 @@ static func _check_unknown_fields(
 						% [where, "." if where != "" else "", str(key)]
 					)
 				)
-				)
+			)
 
 
 static func typeof_str(v: Variant) -> String:

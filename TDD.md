@@ -15,7 +15,7 @@ TDD v1.0, 2026-12-12. Authoritative technical companion to the GDD. Change contr
 
 ## 2. Purpose and Technical Scope
 
-Define how Flip Flock is engineered so a solo developer and AI coding agents can implement it without architectural guesswork. Scope: the complete Godot project — logic core, gameplay presentation, UI screens, services (save, audio, haptics), solver/validator tooling, CI, Android/iOS export. Post-MVP systems (ads, IAP, analytics, hints) are specified only to the extent needed to keep their seams behind interfaces (§22.10, §12 of the GDD); their internals are out of scope.
+Define how Flip Flock is engineered so that a solo developer and AI coding agents can implement it without architectural guesswork. Scope: the complete Godot project — logic core, gameplay presentation, UI screens, services (save, audio, haptics), solver/validator tooling, CI, Android/iOS export. Post-MVP systems (ads, IAP, analytics, hints) are specified only to the extent needed to keep their seams behind interfaces (§22.10, §12 of the GDD); their internals are out of scope.
 
 ## 3. Technical Assumptions and Constraints
 
@@ -577,4 +577,4 @@ MVP: no network permission, no accounts, no PII, saves local-only under `user://
 
 ### 38.3 Unresolved-question policy
 
-Every CR marked "Yes" blocks the affected roadmap phase until the designer approves its DEC. Agents MUST NOT implement a proposed resolution as if final (see [AGENTS.md](AGENTS.md) §18). Questions requiring designer input should be raised as new CR entries, never resolved silently.
+Every CR marked "Yes" blocks the affected roadmap phase until the approves its DEC. Agents MUST NOT implement a proposed resolution as if final (see [AGENTS.md](AGENTS.md) §18). Questions requiring designer input should be raised as new CR entries, never resolved silently.

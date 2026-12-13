@@ -155,36 +155,36 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				bad = true
 		if grid.get("rows") is int:
 			if not (
-				grid.get("rows") >= GameConstants.GRID_MIN_ROWS
-				and grid.get("rows") <= GameConstants.GRID_MAX_ROWS
-			):
+					grid.get("rows") >= GameConstants.GRID_MIN_ROWS
+					and grid.get("rows") <= GameConstants.GRID_MAX_ROWS
+				):
 				errors.append(
-					(
-						"E-002: grid.rows must be %d-%d, got %s"
-						% [
-							GameConstants.GRID_MIN_ROWS,
-							GameConstants.GRID_MAX_ROWS,
-							str(grid.get("rows"))
-						]
+						(
+							"E-002: grid.rows must be %d-%d, got %s"
+							% [
+								GameConstants.GRID_MIN_ROWS,
+								GameConstants.GRID_MAX_ROWS,
+								str(grid.get("rows"))
+							]
+						)
 					)
-				)
-				bad = true
+					bad = true
 		if grid.get("cols") is int:
 			if not (
-				grid.get("cols") >= GameConstants.GRID_MIN_COLS
-				and grid.get("cols") <= GameConstants.GRID_MAX_COLS
-			):
+					grid.get("cols") >= GameConstants.GRID_MIN_COLS
+					and grid.get("cols") <= GameConstants.GRID_MAX_COLS
+				):
 				errors.append(
-					(
-						"E-002: grid.cols must be %d-%d, got %s"
-						% [
-							GameConstants.GRID_MIN_COLS,
-							GameConstants.GRID_MAX_COLS,
-							str(grid.get("cols"))
-						]
+						(
+							"E-002: grid.cols must be %d-%d, got %s"
+							% [
+								GameConstants.GRID_MIN_COLS,
+								GameConstants.GRID_MAX_COLS,
+								str(grid.get("cols"))
+							]
+						)
 					)
-				)
-				bad = true
+					bad = true
 
 	# --- entities ---------------------------------------------------------------
 	var out_entities: Array[Dictionary] = []
@@ -204,11 +204,11 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		var seen_ids := {}
 		var seen_cells := {}
 		var nrows: int = (
-			(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
-		)
+				(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
+			)
 		var ncols: int = (
-			(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
-		)
+				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
+			)
 		for i in range(ents.size()):
 			var e = ents[i]
 			var path := "entities[%d]" % i
@@ -250,7 +250,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				var cell_key := Vector2i(rr, cc)
 				if seen_cells.has(cell_key):
 					errors.append(
-						"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
+							"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
 					)
 					bad = true
 				else:
@@ -264,7 +264,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 			if is_compass:
 				if has_dir_key and dir_val != null:
 					errors.append(
-						"E-002: %s is a compass bird and must not carry a direction" % path
+							"E-002: %s is a compass bird and must not carry a direction" % path
 					)
 					bad = true
 			else:
@@ -273,8 +273,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					bad = true
 				elif not (dir_val is String) or not DIR_CHARS.has(dir_val):
 					errors.append(
-						"E-002: %s.dir must be one of U/R/D/L, got %s" % [path, str(dir_val)]
-					)
+							"E-002: %s.dir must be one of U/R/D/L, got %s" % [path, str(dir_val)]
+						)
 					bad = true
 			# Build the runtime record (dir converts to the int enum; compass keeps -1).
 			var dir_int := -1
@@ -290,8 +290,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"col": ed.get("col"),
 						"dir": dir_int,
 					}
+					)
 				)
-			)
 
 	# --- tiles (optional; Post-MVP content, schema fields exist now) -------------
 	var out_tiles: Array[Dictionary] = []
@@ -302,11 +302,11 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		else:
 			var tlist: Array = d.get("tiles")
 			var nrows2 := (
-				(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
-			)
+					(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
+				)
 			var ncols2 := (
-				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
-			)
+					(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
+				)
 			for i in range(tlist.size()):
 				var t = tlist[i]
 				var path := "tiles[%d]" % i
@@ -343,8 +343,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 								"kind": td.get("kind"),
 								"dir": Directions.from_char(td.get("dir")),
 							}
+							)
 						)
-					)
 				else:
 					bad = true
 
@@ -357,11 +357,11 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		else:
 			var olist: Array = d.get("obstacles")
 			var nrows3 := (
-				(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
-			)
+					(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
+				)
 			var ncols3 := (
-				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
-			)
+					(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
+				)
 			for i in range(olist.size()):
 				var o = olist[i]
 				var path := "obstacles[%d]" % i
@@ -390,15 +390,15 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					for eb in out_entities:
 						if eb.get("row") == orow and eb.get("col") == ocol:
 							errors.append(
-								"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
-							)
-							obs_ok = false
+									"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
+								)
+								obs_ok = false
 					for tb in out_tiles:
 						if tb.get("row") == orow and tb.get("col") == ocol:
 							errors.append(
-								"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
-							)
-							obs_ok = false
+									"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
+								)
+								obs_ok = false
 				if obs_ok:
 					(
 						out_obstacles
@@ -408,8 +408,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 								"col": od.get("col"),
 								"kind": od.get("kind"),
 							}
+							)
 						)
-					)
 				else:
 					bad = true
 
@@ -425,7 +425,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		if (
 			not (md.get("difficulty") is int)
 			or not (md.get("difficulty") >= 0 and md.get("difficulty") <= 100)
-		):
+			):
 			errors.append("E-002: meta.difficulty must be an integer 0-100")
 			meta_ok = false
 		if not BANDS.has(md.get("band")):
@@ -477,9 +477,9 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				errors.append("E-002: validation.solverMs must be a number >= 0")
 				val_ok = false
 			elif (
-				(vd.get("solverMs") is int or vd.get("solverMs") is float)
-				and vd.get("solverMs") < 0
-			):
+					(vd.get("solverMs") is int or vd.get("solverMs") is float)
+					and vd.get("solverMs") < 0
+				):
 				errors.append("E-002: validation.solverMs must be a number >= 0")
 				val_ok = false
 			if not val_ok:
@@ -490,7 +490,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					"firstMoveBranching": vd.get("firstMoveBranching"),
 					"forcedDepth": vd.get("forcedDepth"),
 					"solverMs": vd.get("solverMs"),
-				}
+					}
 
 	if bad or not errors.is_empty():
 		return null
@@ -516,6 +516,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 ## Parses "w{world}_{index}" (world 1-8, index 1-15). Accepts the zero-padded
 ## two-digit index form used by the GDD's examples ("w1_04") and the unpadded
 ## form of the §10.1 schema ("w1_4"). Returns {world:int, index:int} or {}.
+# gdlint: disable=max-returns
 static func parse_level_id(id: String) -> Dictionary:
 	if not id.begins_with("w"):
 		return {}
@@ -562,7 +563,7 @@ static func _check_unknown_fields(
 						% [where, "." if where != "" else "", str(key)]
 					)
 				)
-			)
+				)
 
 
 static func typeof_str(v: Variant) -> String:

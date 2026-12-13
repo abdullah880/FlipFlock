@@ -155,36 +155,36 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				bad = true
 		if grid.get("rows") is int:
 			if not (
-					grid.get("rows") >= GameConstants.GRID_MIN_ROWS
-					and grid.get("rows") <= GameConstants.GRID_MAX_ROWS
-				):
+				grid.get("rows") >= GameConstants.GRID_MIN_ROWS
+				and grid.get("rows") <= GameConstants.GRID_MAX_ROWS
+			):
 				errors.append(
-						(
-							"E-002: grid.rows must be %d-%d, got %s"
-							% [
-								GameConstants.GRID_MIN_ROWS,
-								GameConstants.GRID_MAX_ROWS,
-								str(grid.get("rows"))
-							]
-						)
+					(
+						"E-002: grid.rows must be %d-%d, got %s"
+						% [
+							GameConstants.GRID_MIN_ROWS,
+							GameConstants.GRID_MAX_ROWS,
+							str(grid.get("rows"))
+						]
 					)
-					bad = true
+				)
+				bad = true
 		if grid.get("cols") is int:
 			if not (
-					grid.get("cols") >= GameConstants.GRID_MIN_COLS
-					and grid.get("cols") <= GameConstants.GRID_MAX_COLS
-				):
+				grid.get("cols") >= GameConstants.GRID_MIN_COLS
+				and grid.get("cols") <= GameConstants.GRID_MAX_COLS
+			):
 				errors.append(
-						(
-							"E-002: grid.cols must be %d-%d, got %s"
-							% [
-								GameConstants.GRID_MIN_COLS,
-								GameConstants.GRID_MAX_COLS,
-								str(grid.get("cols"))
-							]
-						)
+					(
+						"E-002: grid.cols must be %d-%d, got %s"
+						% [
+							GameConstants.GRID_MIN_COLS,
+							GameConstants.GRID_MAX_COLS,
+							str(grid.get("cols"))
+						]
 					)
-					bad = true
+				)
+				bad = true
 
 	# --- entities ---------------------------------------------------------------
 	var out_entities: Array[Dictionary] = []
@@ -204,11 +204,11 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		var seen_ids := {}
 		var seen_cells := {}
 		var nrows: int = (
-				(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
-			)
+			(d.get("grid") as Dictionary).get("rows", 0) if (d.get("grid") is Dictionary) else 0
+		)
 		var ncols: int = (
-				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
-			)
+			(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
+		)
 		for i in range(ents.size()):
 			var e = ents[i]
 			var path := "entities[%d]" % i
@@ -264,7 +264,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 			if is_compass:
 				if has_dir_key and dir_val != null:
 					errors.append(
-							"E-002: %s is a compass bird and must not carry a direction" % path
+						"E-002: %s is a compass bird and must not carry a direction" % path
 					)
 					bad = true
 			else:
@@ -290,8 +290,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"col": ed.get("col"),
 						"dir": dir_int,
 					}
-					)
 				)
+			)
 
 	# --- tiles (optional; Post-MVP content, schema fields exist now) -------------
 	var out_tiles: Array[Dictionary] = []
@@ -409,7 +409,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 								"kind": od.get("kind"),
 							}
 							)
-						)
+					)
 				else:
 					bad = true
 
@@ -425,7 +425,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		if (
 			not (md.get("difficulty") is int)
 			or not (md.get("difficulty") >= 0 and md.get("difficulty") <= 100)
-			):
+		):
 			errors.append("E-002: meta.difficulty must be an integer 0-100")
 			meta_ok = false
 		if not BANDS.has(md.get("band")):
@@ -477,9 +477,9 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					errors.append("E-002: validation.solverMs must be a number >= 0")
 					val_ok = false
 				elif (
-						(vd.get("solverMs") is int or vd.get("solverMs") is float)
-						and vd.get("solverMs") < 0
-					):
+					(vd.get("solverMs") is int or vd.get("solverMs") is float)
+					and vd.get("solverMs") < 0
+				):
 					errors.append("E-002: validation.solverMs must be a number >= 0")
 					val_ok = false
 				if not val_ok:
@@ -490,7 +490,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"firstMoveBranching": vd.get("firstMoveBranching"),
 						"forcedDepth": vd.get("forcedDepth"),
 						"solverMs": vd.get("solverMs"),
-					}
+						}
 
 	if bad or not errors.is_empty():
 		return null

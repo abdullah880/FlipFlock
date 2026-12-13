@@ -105,22 +105,22 @@ func test_t06_row_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-				3,
-				2
-			)
+			3,
+			2
+		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 		assert_true(model.try_escape(2), "escapee at (0,1) facing D must be clear (row case)")
 		assert_eq(model.get_bird(1).get("dir"), (from_dir + 1) % 4, "row survivor +90° CW")
 		assert_eq(cap["changes"].size(), 1, "exactly one wave entry")
 		assert_eq(
-				cap["changes"][0],
+			cap["changes"][0],
 				{"id": 1, "from": from_dir, "to": (from_dir + 1) % 4},
 				"payload contract [{id, from, to}] (TASK-024)"
 			)
 
 
-def test_t06_row_waves_compose_across_successive_escapes() -> void:
+func test_t06_row_waves_compose_across_successive_escapes() -> void:
 	var model := _board(
 		[
 			{"id": 1, "type": "standard", "row": 1, "col": 0, "dir": "U"},
@@ -151,9 +151,9 @@ func test_t07_column_survivors_rotate_cw_full_map() -> void:
 			],
 			[],
 			[],
-				2,
-				3
-			)
+			2,
+			3
+		)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 		assert_true(model.try_escape(2), "escapee at (1,0) facing D exits at the bottom edge")
@@ -340,7 +340,7 @@ func test_t13_snapshot_contract_and_restore_round_trip() -> void:
 	assert_eq(model.all_birds(), snap["birds"], "all §3.9 fields restored identically")
 
 
-def test_t13_undo_restores_byte_exact_previous_state() -> void:
+func test_t13_undo_restores_byte_exact_previous_state() -> void:
 	var model := _canonical_model()
 	var key0 := model.state_key()
 	var initial_birds := model.all_birds()

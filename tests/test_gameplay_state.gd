@@ -99,14 +99,14 @@ func _count_signals(model: GridModel, counts: Dictionary) -> void:
 func test_t06_row_survivors_rotate_cw_full_map() -> void:
 	for from_dir in range(4):
 		var model := _board(
-				[
-					{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": DIR_CHARS[from_dir]},
-					{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
-				],
-				[],
-				[],
-					3,
-					2
+			[
+				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": DIR_CHARS[from_dir]},
+				{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
+			],
+			[],
+			[],
+				3,
+				2
 			)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
@@ -120,14 +120,14 @@ func test_t06_row_survivors_rotate_cw_full_map() -> void:
 			)
 
 
-func test_t06_row_waves_compose_across_successive_escapes() -> void:
+def test_t06_row_waves_compose_across_successive_escapes() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 1, "col": 0, "dir": "U"},
-				{"id": 2, "type": "standard", "row": 1, "col": 1, "dir": "D"},
-				{"id": 3, "type": "standard", "row": 1, "col": 2, "dir": "U"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 1, "col": 0, "dir": "U"},
+			{"id": 2, "type": "standard", "row": 1, "col": 1, "dir": "D"},
+			{"id": 3, "type": "standard", "row": 1, "col": 2, "dir": "U"},
+		]
+	)
 	var order: Array = []
 	_watch(model, order)
 	assert_true(model.try_escape(2), "first row escapee faces a clear column below")
@@ -145,14 +145,14 @@ func test_t06_row_waves_compose_across_successive_escapes() -> void:
 func test_t07_column_survivors_rotate_cw_full_map() -> void:
 	for from_dir in range(4):
 		var model := _board(
-				[
-					{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": DIR_CHARS[from_dir]},
-					{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "D"},
-				],
-				[],
-				[],
-					2,
-					3
+			[
+				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": DIR_CHARS[from_dir]},
+				{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "D"},
+			],
+			[],
+			[],
+				2,
+				3
 			)
 		var cap := {"changes": []}
 		model.rotation_applied.connect(func(ch): cap["changes"] = ch)
@@ -161,14 +161,14 @@ func test_t07_column_survivors_rotate_cw_full_map() -> void:
 		assert_eq(cap["changes"].size(), 1, "exactly one wave entry (column case)")
 
 
-def test_t07_column_waves_compose_across_successive_escapes() -> void:
+func test_t07_column_waves_compose_across_successive_escapes() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
-				{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "R"},
-				{"id": 3, "type": "standard", "row": 2, "col": 0, "dir": "D"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
+			{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "R"},
+			{"id": 3, "type": "standard", "row": 2, "col": 0, "dir": "D"},
+		]
+	)
 	assert_true(model.try_escape(2), "escapee at (1,0) facing R must be clear")
 	assert_eq(model.get_bird(1).get("dir"), Directions.RIGHT, "U→R via column wave")
 	assert_eq(model.get_bird(3).get("dir"), Directions.LEFT, "column mate rotated too (D→L)")
@@ -182,13 +182,13 @@ def test_t07_column_waves_compose_across_successive_escapes() -> void:
 
 func test_t08_row_and_column_sets_disjoint() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
-				{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "U"},
-				{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
-				{"id": 4, "type": "standard", "row": 0, "col": 0, "dir": "D"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
+			{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "U"},
+			{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
+			{"id": 4, "type": "standard", "row": 0, "col": 0, "dir": "D"},
+		]
+	)
 	var cap := {"changes": []}
 	model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 	assert_true(model.try_escape(1), "center escapee faces a clear column below")
@@ -205,23 +205,23 @@ func test_t08_row_and_column_sets_disjoint() -> void:
 
 func test_t09_double_bird_rotates_plus_two_once() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
-				{"id": 2, "type": "double", "row": 1, "col": 0, "dir": "U"},
-				{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
+			{"id": 2, "type": "double", "row": 1, "col": 0, "dir": "U"},
+			{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
+		]
+	)
 	var cap := {"changes": []}
 	model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 	assert_true(model.try_escape(1), "escapee faces a clear column below")
 	assert_eq(cap["changes"].size(), 2, "double + standard row/column survivors")
 	assert_eq(
-			cap["changes"][0],
-			{"id": 2, "from": Directions.UP, "to": Directions.DOWN},
-			"double bird rotates +180° in one payload entry (R7)"
-		)
+		cap["changes"][0],
+		{"id": 2, "from": Directions.UP, "to": Directions.DOWN},
+		"double bird rotates +180° in one payload entry (R7)"
+	)
 	assert_eq(
-			model.get_bird(2).get("dir"), Directions.DOWN, "+2 applied EXACTLY once (twice = back to U)"
+		model.get_bird(2).get("dir"), Directions.DOWN, "+2 applied EXACTLY once (twice = back to U)"
 	)
 	assert_eq(model.get_bird(3).get("dir"), Directions.UP, "standard survivor still +1 (L→U)")
 
@@ -231,12 +231,12 @@ func test_t09_double_bird_rotates_plus_two_once() -> void:
 
 func test_t10_locked_bird_skipped_in_wave() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
-				{"id": 2, "type": "locked", "row": 1, "col": 0, "dir": "U"},
-				{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 1, "col": 1, "dir": "D"},
+			{"id": 2, "type": "locked", "row": 1, "col": 0, "dir": "U"},
+			{"id": 3, "type": "standard", "row": 0, "col": 1, "dir": "L"},
+		]
+	)
 	var cap := {"changes": []}
 	model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 	assert_true(model.try_escape(1), "escapee faces a clear column below")
@@ -251,20 +251,20 @@ func test_t10_locked_bird_skipped_in_wave() -> void:
 
 func test_t11_compass_wave_skip_and_dir_validation() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "compass", "row": 1, "col": 1},
-				{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
-				{"id": 3, "type": "standard", "row": 1, "col": 0, "dir": "U"},
-				{"id": 4, "type": "compass", "row": 2, "col": 1},
-			]
-		)
+		[
+			{"id": 1, "type": "compass", "row": 1, "col": 1},
+			{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
+			{"id": 3, "type": "standard", "row": 1, "col": 0, "dir": "U"},
+			{"id": 4, "type": "compass", "row": 2, "col": 1},
+		]
+	)
 	# U blocked by bird 2, D blocked by compass bird 4 (R1: any living bird blocks),
 	# L blocked by bird 3, R clear to the boundary.
 	assert_eq(
-			model.valid_compass_dirs(1),
-			[Directions.RIGHT],
-			"exactly the unblocked direction is valid (T11)"
-		)
+		model.valid_compass_dirs(1),
+		[Directions.RIGHT],
+		"exactly the unblocked direction is valid (T11)"
+	)
 	var failures: Array = []
 	model.move_failed.connect(func(id, at): failures.append(at))
 	assert_false(model.try_compass_escape(1, Directions.UP), "blocked swipe rejected")
@@ -277,7 +277,7 @@ func test_t11_compass_wave_skip_and_dir_validation() -> void:
 	model.rotation_applied.connect(func(ch): cap["changes"] = ch)
 	assert_true(model.try_compass_escape(1, Directions.RIGHT), "clear swipe escapes")
 	assert_eq(
-			order, ["bird_escaped", "rotation_applied"], "compass escape uses the commit contract"
+		order, ["bird_escaped", "rotation_applied"], "compass escape uses the commit contract"
 	)
 	assert_eq(model.moves(), 1, "compass escape counts as a move")
 	assert_false(model.get_bird(4).is_empty(), "living compass bird untouched by the wave")
@@ -291,20 +291,20 @@ func test_t11_compass_wave_skip_and_dir_validation() -> void:
 
 func test_t11_compass_api_rejects_misuse() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "compass", "row": 1, "col": 1},
-				{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
-			]
-		)
+		[
+			{"id": 1, "type": "compass", "row": 1, "col": 1},
+			{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "D"},
+		]
+	)
 	assert_eq(
-			model.valid_compass_dirs(2), [], "non-compass bird has no compass dirs (push_error path)"
+		model.valid_compass_dirs(2), [], "non-compass bird has no compass dirs (push_error path)"
 	)
 	assert_false(
-			model.try_compass_escape(2, Directions.UP), "compass escape on standard bird rejected"
+		model.try_compass_escape(2, Directions.UP), "compass escape on standard bird rejected"
 	)
 	assert_false(model.try_compass_escape(1, 9), "out-of-range direction rejected (TDD §29)")
 	assert_false(
-			model.try_compass_escape(1, Directions.UP), "blocked direction rejected (bird 2 above)"
+		model.try_compass_escape(1, Directions.UP), "blocked direction rejected (bird 2 above)"
 	)
 	assert_eq(model.moves(), 0, "rejected attempts change nothing (R4 inert)")
 	assert_false(model.try_escape(1), "tap-escape on a compass bird has no facing direction")
@@ -395,10 +395,10 @@ func test_t14_blocked_taps_push_nothing() -> void:
 	assert_true(model.can_undo(), "blocked tap still pushes nothing")
 	assert_true(model.undo(), "undo pops the single real snapshot")
 	assert_eq(
-			model.state_key(),
-			key0,
-			"pre-escape state restored — the blocked tap contributed no phantom snapshot"
-		)
+		model.state_key(),
+		key0,
+		"pre-escape state restored — the blocked tap contributed no phantom snapshot"
+	)
 	assert_false(model.can_undo(), "stack popped exactly once")
 	assert_false(model.undo(), "no second pop")
 
@@ -437,12 +437,12 @@ func test_t15_win_fires_board_cleared_on_last_escape() -> void:
 ## Facing pair + one escape: the escape leaves the pair deadlocked mid-level.
 func _deadlock_board() -> GridModel:
 	return _board(
-			[
-				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "R"},
-				{"id": 2, "type": "standard", "row": 0, "col": 2, "dir": "L"},
-				{"id": 3, "type": "standard", "row": 2, "col": 1, "dir": "U"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "R"},
+			{"id": 2, "type": "standard", "row": 0, "col": 2, "dir": "L"},
+			{"id": 3, "type": "standard", "row": 2, "col": 1, "dir": "U"},
+		]
+	)
 
 
 func test_t16_escape_into_facing_pair_fires_deadlock() -> void:
@@ -503,12 +503,12 @@ func test_t16_reaching_deadlock_twice_and_restart_recovery() -> void:
 func test_t34_column_only_and_row_only_waves() -> void:
 	# Column-only: escapee is the only bird in its row (T34 column case).
 	var col_model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
-				{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "L"},
-				{"id": 3, "type": "standard", "row": 2, "col": 0, "dir": "L"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
+			{"id": 2, "type": "standard", "row": 1, "col": 0, "dir": "L"},
+			{"id": 3, "type": "standard", "row": 2, "col": 0, "dir": "L"},
+		]
+	)
 	var col_cap := {"changes": []}
 	col_model.rotation_applied.connect(func(ch): col_cap["changes"] = ch)
 	assert_true(col_model.try_escape(1), "top bird faces the boundary")
@@ -518,12 +518,12 @@ func test_t34_column_only_and_row_only_waves() -> void:
 
 	# Row-only: escapee is the only bird in its column (T34 row case).
 	var row_model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
-				{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "L"},
-				{"id": 3, "type": "standard", "row": 0, "col": 2, "dir": "L"},
-			]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "U"},
+			{"id": 2, "type": "standard", "row": 0, "col": 1, "dir": "L"},
+			{"id": 3, "type": "standard", "row": 0, "col": 2, "dir": "L"},
+		]
+	)
 	var row_cap := {"changes": []}
 	row_model.rotation_applied.connect(func(ch): row_cap["changes"] = ch)
 	assert_true(row_model.try_escape(1), "top bird faces the boundary")
@@ -537,13 +537,13 @@ func test_t34_column_only_and_row_only_waves() -> void:
 
 func test_snapshot_excludes_tiles_and_obstacles() -> void:
 	var model := _board(
-			[
-				{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "R"},
-				{"id": 2, "type": "standard", "row": 2, "col": 2, "dir": "L"},
-			],
-			[{"kind": "one_way", "row": 0, "col": 2, "dir": "U"}],
-			[{"kind": "solid", "row": 1, "col": 1}]
-		)
+		[
+			{"id": 1, "type": "standard", "row": 0, "col": 0, "dir": "R"},
+			{"id": 2, "type": "standard", "row": 2, "col": 2, "dir": "L"},
+		],
+		[{"kind": "one_way", "row": 0, "col": 2, "dir": "U"}],
+		[{"kind": "solid", "row": 1, "col": 1}]
+	)
 	var snap := model.snapshot()
 	assert_false(snap.has("tiles"), "tiles are immutable per level — excluded (GDD §3.9)")
 	assert_false(snap.has("obstacles"), "obstacles are immutable per level — excluded")
@@ -574,11 +574,11 @@ func test_restore_rejects_malformed_snapshots_without_side_effects() -> void:
 	assert_true(model.try_escape(2), "one escape")
 	var key := model.state_key()
 	for bad in [
-			{},
-			{"birds": "not-an-array", "moves": 0},
-			{"birds": [], "moves": 1.5},
-			{"birds": [{"id": 1, "type": "standard", "row": 0, "col": 0}], "moves": 0}
-		]:
+		{},
+		{"birds": "not-an-array", "moves": 0},
+		{"birds": [], "moves": 1.5},
+		{"birds": [{"id": 1, "type": "standard", "row": 0, "col": 0}], "moves": 0}
+	]:
 		model.restore(bad)
 		assert_eq(model.state_key(), key, "malformed snapshot rejected; state unchanged")
 		assert_eq(model.moves(), 1, "malformed restore never touches moves")

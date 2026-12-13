@@ -318,20 +318,20 @@ func restore(snap: Dictionary) -> void:
 			push_error("GridModel.restore: bird tuple must be a Dictionary")
 			return
 		if (
-				not raw.has("id")
-				or not raw.has("type")
-				or not raw.has("row")
-				or not raw.has("col")
-				or not raw.has("dir")
-			):
+			not raw.has("id")
+			or not raw.has("type")
+			or not raw.has("row")
+			or not raw.has("col")
+			or not raw.has("dir")
+		):
 			push_error("GridModel.restore: bird tuple missing §3.9 fields")
 			return
 		if (
-				typeof(raw["id"]) != TYPE_INT
-				or typeof(raw["row"]) != TYPE_INT
-				or typeof(raw["col"]) != TYPE_INT
-				or typeof(raw["dir"]) != TYPE_INT
-			):
+			typeof(raw["id"]) != TYPE_INT
+			or typeof(raw["row"]) != TYPE_INT
+			or typeof(raw["col"]) != TYPE_INT
+			or typeof(raw["dir"]) != TYPE_INT
+		):
 			push_error("GridModel.restore: bird tuple int fields must be ints")
 			return
 		if typeof(raw["type"]) != TYPE_STRING:

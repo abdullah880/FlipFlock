@@ -250,7 +250,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				var cell_key := Vector2i(rr, cc)
 				if seen_cells.has(cell_key):
 					errors.append(
-							"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
+						"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
 					)
 					bad = true
 				else:
@@ -470,26 +470,26 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				errors.append("E-002: validation.solvable must be a boolean")
 				val_ok = false
 			for num_field in ["firstMoveBranching", "forcedDepth"]:
-				if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
-					errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
+					if not (vd.get(num_field) is int) or not (vd.get(num_field) >= 0):
+						errors.append("E-002: validation.%s must be an integer >= 0" % num_field)
+						val_ok = false
+				if not (vd.get("solverMs") is int) and not (vd.get("solverMs") is float):
+					errors.append("E-002: validation.solverMs must be a number >= 0")
 					val_ok = false
-			if not (vd.get("solverMs") is int) and not (vd.get("solverMs") is float):
-				errors.append("E-002: validation.solverMs must be a number >= 0")
-				val_ok = false
-			elif (
-					(vd.get("solverMs") is int or vd.get("solverMs") is float)
-					and vd.get("solverMs") < 0
-				):
-				errors.append("E-002: validation.solverMs must be a number >= 0")
-				val_ok = false
-			if not val_ok:
-				bad = true
-			else:
-				out_validation = {
-					"solvable": vd.get("solvable"),
-					"firstMoveBranching": vd.get("firstMoveBranching"),
-					"forcedDepth": vd.get("forcedDepth"),
-					"solverMs": vd.get("solverMs"),
+				elif (
+						(vd.get("solverMs") is int or vd.get("solverMs") is float)
+						and vd.get("solverMs") < 0
+					):
+					errors.append("E-002: validation.solverMs must be a number >= 0")
+					val_ok = false
+				if not val_ok:
+					bad = true
+				else:
+					out_validation = {
+						"solvable": vd.get("solvable"),
+						"firstMoveBranching": vd.get("firstMoveBranching"),
+						"forcedDepth": vd.get("forcedDepth"),
+						"solverMs": vd.get("solverMs"),
 					}
 
 	if bad or not errors.is_empty():

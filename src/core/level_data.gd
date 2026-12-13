@@ -251,7 +251,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				if seen_cells.has(cell_key):
 					errors.append(
 						"E-002: %s at (%d,%d) shares a cell with another entity" % [path, rr, cc]
-						)
+					)
 					bad = true
 				else:
 					seen_cells[cell_key] = true
@@ -289,8 +289,8 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 						"row": ed.get("row"),
 						"col": ed.get("col"),
 						"dir": dir_int,
-					}
-				)
+						}
+					)
 			)
 
 	# --- tiles (optional; Post-MVP content, schema fields exist now) -------------
@@ -312,7 +312,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 				var path := "tiles[%d]" % i
 				if not (t is Dictionary):
 					errors.append("E-002: %s must be an object" % path)
-						bad = true
+					bad = true
 					continue
 				var td: Dictionary = t
 				_check_unknown_fields(td, _ALLOWED_TILE, path, errors)
@@ -333,16 +333,16 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					if tr < 0 or tr >= nrows2 or tc < 0 or tc >= ncols2:
 						errors.append("E-002: %s at (%d,%d) out of bounds" % [path, tr, tc])
 						tile_ok = false
-				if tile_ok:
+					if tile_ok:
 					(
 						out_tiles
 						. append(
 							{
-							"row": td.get("row"),
-							"col": td.get("col"),
-							"kind": td.get("kind"),
+								"row": td.get("row"),
+								"col": td.get("col"),
+								"kind": td.get("kind"),
 								"dir": Directions.from_char(td.get("dir")),
-							}
+								}
 						)
 					)
 				else:
@@ -362,13 +362,12 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 			var ncols3 := (
 				(d.get("grid") as Dictionary).get("cols", 0) if (d.get("grid") is Dictionary) else 0
 			)
-			)
 			for i in range(olist.size()):
 				var o = olist[i]
 				var path := "obstacles[%d]" % i
 				if not (o is Dictionary):
 					errors.append("E-002: %s must be an object" % path)
-						bad = true
+					bad = true
 					continue
 				var od: Dictionary = o
 				_check_unknown_fields(od, _ALLOWED_OBSTACLE, path, errors)
@@ -380,36 +379,36 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 					if not (od.get(coord) is int):
 						errors.append("E-002: %s.%s must be an integer" % [path, coord])
 						obs_ok = false
-				if obs_ok and nrows3 > 0 and ncols3 > 0:
-					var orow: int = od.get("row")
-					var ocol: int = od.get("col")
-					if orow < 0 or orow >= nrows3 or ocol < 0 or ocol >= ncols3:
-						errors.append("E-002: %s at (%d,%d) out of bounds" % [path, orow, ocol])
-						obs_ok = false
-					# DATA_DICTIONARY §9: an obstacle must not collide with an entity
-					# or tile cell.
-					for eb in out_entities:
-						if eb.get("row") == orow and eb.get("col") == ocol:
-							errors.append(
-								"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
+					if obs_ok and nrows3 > 0 and ncols3 > 0:
+						var orow: int = od.get("row")
+						var ocol: int = od.get("col")
+						if orow < 0 or orow >= nrows3 or ocol < 0 or ocol >= ncols3:
+							errors.append("E-002: %s at (%d,%d) out of bounds" % [path, orow, ocol])
+							obs_ok = false
+						# DATA_DICTIONARY §9: an obstacle must not collide with an entity
+						# or tile cell.
+						for eb in out_entities:
+							if eb.get("row") == orow and eb.get("col") == ocol:
+								errors.append(
+									"E-002: %s at (%d,%d) collides with an entity" % [path, orow, ocol]
 								)
-						obs_ok = false
-					for tb in out_tiles:
-						if tb.get("row") == orow and tb.get("col") == ocol:
-							errors.append(
-								"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
+							obs_ok = false
+						for tb in out_tiles:
+							if tb.get("row") == orow and tb.get("col") == ocol:
+								errors.append(
+									"E-002: %s at (%d,%d) collides with a tile" % [path, orow, ocol]
+									)
+							obs_ok = false
+					if obs_ok:
+						(
+							out_obstacles
+							. append(
+								{
+								"row": od.get("row"),
+								"col": od.get("col"),
+								"kind": od.get("kind"),
+								}
 							)
-						obs_ok = false
-				if obs_ok:
-					(
-						out_obstacles
-						. append(
-							{
-							"row": od.get("row"),
-							"col": od.get("col"),
-							"kind": od.get("kind"),
-							}
-						)
 					)
 				else:
 					bad = true
@@ -435,7 +434,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 		if not (md.get("mechanicTags") is Array):
 			errors.append("E-002: meta.mechanicTags must be an array of non-empty strings")
 			meta_ok = false
-			else:
+		else:
 			for tag in md.get("mechanicTags"):
 				if not (tag is String) or (tag as String).is_empty():
 					errors.append("E-002: meta.mechanicTags entries must be non-empty strings")

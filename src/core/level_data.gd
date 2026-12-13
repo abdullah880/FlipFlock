@@ -516,6 +516,7 @@ static func parse(raw: Variant, errors: Array) -> LevelData:
 ## Parses "w{world}_{index}" (world 1-8, index 1-15). Accepts the zero-padded
 ## two-digit index form used by the GDD's examples ("w1_04") and the unpadded
 ## form of the §10.1 schema ("w1_4"). Returns {world:int, index:int} or {}.
+# gdlint: disable=max-returns
 static func parse_level_id(id: String) -> Dictionary:
 	if not id.begins_with("w"):
 		return {}
